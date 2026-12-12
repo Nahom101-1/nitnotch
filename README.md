@@ -30,8 +30,8 @@ There are no prebuilt releases yet. Build from source (below).
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/Nahom101-1/boring.notch.git
-   cd boring.notch
+   git clone https://github.com/Nahom101-1/nitnotch.git
+   cd nitnotch
    ```
 
 2. **Open the project in Xcode**:
