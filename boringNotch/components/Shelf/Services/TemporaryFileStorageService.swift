@@ -29,9 +29,10 @@ class TemporaryFileStorageService {
     }
     
     func removeTemporaryFileIfNeeded(at url: URL) {
-        let tempDirectory = URL(fileURLWithPath: NSTemporaryDirectory())
+        let tempDirectoryPath = URL(fileURLWithPath: NSTemporaryDirectory()).standardizedFileURL.path
+        let tempPrefix = tempDirectoryPath.hasSuffix("/") ? tempDirectoryPath : tempDirectoryPath + "/"
 
-        guard url.path.hasPrefix(tempDirectory.path) else {
+        guard url.standardizedFileURL.path.hasPrefix(tempPrefix) else {
             print("Attempted to remove temporary file outside temp directory: \(url.path)")
             return
         }
@@ -63,7 +64,9 @@ class TemporaryFileStorageService {
         
         switch type {
         case .data(let data, let suggestedName):
-            let filename = suggestedName ?? ".dat"
+            // suggestedName comes from the drag source; keep only the last component so it can't escape dirURL
+            let baseName = suggestedName.map { ($0 as NSString).lastPathComponent } ?? ""
+            let filename = ["", ".", "..", "/"].contains(baseName) ? ".dat" : baseName
             let dirURL = tempDir.appendingPathComponent(uuid, isDirectory: true)
             let fileURL = dirURL.appendingPathComponent(filename)
             
